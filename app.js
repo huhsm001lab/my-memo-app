@@ -23,7 +23,7 @@ function h(tag, props = {}, ...kids) {
 const pad = (n) => String(n).padStart(2, '0');
 const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; // 날짜는 'YYYY-MM-DD' 글자로 저장
 const todayStr = () => ymd(new Date());
-const starBtn = (on, fn) => h('button', { class: 'star', title: '중요 표시', onclick: fn, text: on ? '⭐' : '☆' });
+const starBtn = (on, fn) => h('button', { class: 'star', title: '중요 표시', onclick: fn, text: on ? '★' : '☆' });
 function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.hidden = false;
   clearTimeout(toast.id); toast.id = setTimeout(() => (t.hidden = true), 2200);
@@ -68,7 +68,7 @@ const memo = {
     $('#memo-search').oninput = () => this.render();
     $('#memo-only-star').onchange = () => this.render();
   },
-  syncStar() { $('#memo-star').textContent = this.star ? '⭐' : '☆'; },
+  syncStar() { $('#memo-star').textContent = this.star ? '★' : '☆'; },
   reset() {
     this.editingId = null; this.star = false; this.syncStar();
     $('#memo-title').value = ''; $('#memo-content').value = '';
@@ -113,7 +113,7 @@ const memo = {
 const todo = {
   star: false,
   init() {
-    $('#todo-star').onclick = () => { this.star = !this.star; $('#todo-star').textContent = this.star ? '⭐' : '☆'; };
+    $('#todo-star').onclick = () => { this.star = !this.star; $('#todo-star').textContent = this.star ? '★' : '☆'; };
     $('#todo-form').onsubmit = (e) => {
       e.preventDefault();
       const title = $('#todo-title').value.trim(); if (!title) return;
@@ -179,7 +179,7 @@ const calendar = {
         onclick: () => { this.selected = date; this.render(); },
       },
         h('span', { class: 'num', text: d }),
-        es.slice(0, 3).map((x) => h('div', { class: 'chip ' + (x.type === 'todo' ? 'td' : '') + (x.important ? ' imp' : '') + (x.done ? ' done' : ''), text: (x.important ? '⭐' : '') + x.title })),
+        es.slice(0, 3).map((x) => h('div', { class: 'chip ' + (x.type === 'todo' ? 'td' : '') + (x.important ? ' imp' : '') + (x.done ? ' done' : ''), text: (x.important ? '★' : '') + x.title })),
         es.length > 3 && h('div', { class: 'more', text: `+${es.length - 3}개 더` })));
     }
     this.renderDay();
@@ -193,8 +193,8 @@ const calendar = {
 
     // 일정 추가 폼
     const input = h('input', { placeholder: '일정 제목', style: 'flex:1;min-width:140px' });
-    const star = h('button', { type: 'button', class: 'star', title: '중요 표시', text: this.star ? '⭐' : '☆',
-      onclick: () => { this.star = !this.star; star.textContent = this.star ? '⭐' : '☆'; } });
+    const star = h('button', { type: 'button', class: 'star', title: '중요 표시', text: this.star ? '★' : '☆',
+      onclick: () => { this.star = !this.star; star.textContent = this.star ? '★' : '☆'; } });
     const add = () => {
       const title = input.value.trim(); if (!title) return;
       store.add('event', { title, dueDate: date, important: this.star });
@@ -205,7 +205,7 @@ const calendar = {
 
     const row = (x, label) => h('div', { class: 'day-row' + (x.done ? ' done' : '') },
       h('span', { class: 'badge', text: label }),
-      h('span', { class: 't', text: (x.important ? '⭐ ' : '') + x.title }),
+      h('span', { class: 't', text: (x.important ? '★ ' : '') + x.title }),
       x.type === 'event' && h('button', { text: '수정', onclick: () => { const v = prompt('일정 제목', x.title); if (v && v.trim()) { store.update(x.id, { title: v.trim() }); renderAll(); } } }),
       x.type === 'event' && starBtn(x.important, () => { store.update(x.id, { important: !x.important }); renderAll(); }),
       x.type === 'event' && h('button', { class: 'danger', text: '삭제', onclick: () => { if (confirm('이 일정을 삭제할까요?')) { store.remove(x.id); renderAll(); } } }));
